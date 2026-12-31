@@ -10,14 +10,11 @@ describe("Static security & isolation contracts", () => {
     "utf8",
   );
   const feesController = readFileSync(
-    path.join(root, "backend/api/src/modules/fees/fees.controller.ts"),
+    path.join(root, "server/src/routes/app.routes.ts"),
     "utf8",
   );
   const commRepo = readFileSync(
-    path.join(
-      root,
-      "backend/api/src/modules/communication/communication.repository.ts",
-    ),
+    path.join(root, "server/src/routes/app.routes.ts"),
     "utf8",
   );
 

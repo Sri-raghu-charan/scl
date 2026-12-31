@@ -19,36 +19,26 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup pnpm
-        run: corepack enable && corepack prepare pnpm@12.31.0 --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-          cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm run install:all
+
+      - name: Build all packages (shared, database, server, client)
+        run: npm run build
+
+      - name: Run unit tests (shared, server)
+        run: npm run test
 
       - name: Format check
-        run: pnpm format:check
-
-      - name: Build all packages
-        run: pnpm build
-
-      - name: Type check
-        run: pnpm typecheck
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Unit tests
-        run: pnpm test
+        run: npm run format:check
 
       - name: Commitlint (PR commits)
         if: github.event_name == 'pull_request'
-        run: pnpm exec commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+        run: npx --no-install commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
 
       - name: Secret scan (gitleaks)
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9

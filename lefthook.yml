@@ -3,11 +3,11 @@ pre-commit:
   commands:
     format:
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}"
-      run: pnpm exec prettier --check --ignore-unknown {staged_files}
+      run: npx --no-install prettier --check --ignore-unknown {staged_files}
     gitleaks:
       run: gitleaks protect --staged --redact --no-banner
 
 commit-msg:
   commands:
     commitlint:
-      run: pnpm exec commitlint --edit {1}
+      run: npx --no-install commitlint --edit {1}

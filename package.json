@@ -1,38 +1,26 @@
 {
   "name": "scl",
   "private": true,
-  "version": "0.1.0",
-  "packageManager": "pnpm@12.31.0",
-  "description": "School Connect — multi-school production platform (Next.js, NestJS, PostgreSQL)",
+  "version": "0.2.0",
+  "description": "School Connect — PERN stack (PostgreSQL, Express, React, Node.js) with forced RLS",
   "engines": {
-    "node": ">=22.17.0",
-    "pnpm": ">=10.0.0"
+    "node": ">=22.17.0"
   },
   "scripts": {
-    "prepare": "lefthook install",
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint && eslint .",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
+    "dev": "concurrently -n server,client -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix shared run build && npm --prefix database run build && npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix shared run test && npm --prefix server run test",
+    "install:all": "npm install && npm --prefix shared install && npm --prefix server install && npm --prefix client install",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}\" --ignore-path .gitignore --ignore-path .prettierignore",
-    "format:write": "prettier --write \"**/*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}\" --ignore-path .gitignore --ignore-path .prettierignore",
-    "check:unused": "node scripts/run-if-code.mjs knip",
-    "check:duplication": "node scripts/run-if-code.mjs jscpd",
-    "check:all": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:unused && pnpm check:duplication"
+    "format:write": "prettier --write \"**/*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}\" --ignore-path .gitignore --ignore-path .prettierignore"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@eslint/js": "10.0.1",
-    "@types/node": "22.20.8",
-    "eslint": "10.17.0",
-    "jscpd": "5.5.0",
-    "knip": "6.59.0",
+    "concurrently": "9.1.2",
     "lefthook": "2.3.3",
-    "prettier": "3.10.3",
-    "turbo": "2.11.19",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.79.0"
+    "prettier": "3.10.3"
   }
 }

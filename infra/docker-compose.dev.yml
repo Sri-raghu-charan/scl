@@ -1,4 +1,4 @@
-name: scl-dev
+name: scl-pern-dev
 
 services:
   postgres:
@@ -22,44 +22,10 @@ services:
       timeout: 5s
       retries: 10
 
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes"]
-    ports:
-      - "127.0.0.1:6379:6379"
-    volumes:
-      - redisdata:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
-  minio:
-    image: minio/minio:latest
-    restart: unless-stopped
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-change_me_minio_access}
-      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-change_me_minio_secret}
-    ports:
-      - "127.0.0.1:9000:9000"
-      - "127.0.0.1:9001:9001"
-    volumes:
-      - miniodata:/data
-
-  mailpit:
-    image: axllent/mailpit:latest
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:1025:1025"
-      - "127.0.0.1:8025:8025"
-
   migrate:
     build:
       context: ..
-      dockerfile: infra/docker/api.Dockerfile
+      dockerfile: infra/docker/server.Dockerfile
     command: ["node", "database/dist/src/migrate.js"]
     environment:
       MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me_local_pg}@postgres:5432/${POSTGRES_DB:-scl}
@@ -68,81 +34,34 @@ services:
         condition: service_healthy
     restart: "no"
 
-  api-1: &api_service
+  server:
     build:
       context: ..
-      dockerfile: infra/docker/api.Dockerfile
+      dockerfile: infra/docker/server.Dockerfile
+    ports:
+      - "127.0.0.1:4000:4000"
     environment:
       NODE_ENV: development
-      API_PORT: 4000
+      PORT: 4000
       DATABASE_URL: postgresql://app_user:${APP_DB_PASSWORD:-change_me_local_app}@postgres:5432/${POSTGRES_DB:-scl}
       ADMIN_DATABASE_URL: postgresql://platform_admin:${ADMIN_DB_PASSWORD:-change_me_local_admin}@postgres:5432/${POSTGRES_DB:-scl}
-      REDIS_URL: redis://redis:6379
-      SESSION_SECRET: ${SESSION_SECRET:-dev_only_session_secret_32_bytes_minimum}
-      CSRF_SECRET: ${CSRF_SECRET:-dev_only_csrf_secret_32_bytes_minimum}
-      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-dev_only_mfa_key_32_bytes_minimum_xx}
-      S3_ENDPOINT: http://minio:9000
-      S3_BUCKET: ${S3_BUCKET:-scl-private}
-      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-change_me_minio_access}
-      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-change_me_minio_secret}
-      SMTP_HOST: mailpit
-      SMTP_PORT: 1025
+      SESSION_SECRET: ${SESSION_SECRET:-dev_only_session_secret_change_in_prod}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-dev_only_mfa_key_change_in_prod_xx}
+      CLIENT_ORIGIN: http://localhost:5173
     depends_on:
       migrate:
         condition: service_completed_successfully
-      redis:
-        condition: service_healthy
     restart: unless-stopped
 
-  api-2:
-    <<: *api_service
-
-  worker:
-    <<: *api_service
-    command: ["node", "backend/api/dist/worker.js"]
-    healthcheck:
-      disable: true
-
-  web:
+  client:
     build:
       context: ..
-      dockerfile: infra/docker/next.Dockerfile
-      args:
-        APP_NAME: web
-    environment:
-      NEXT_PUBLIC_API_BASE: /api/v1
-      API_INTERNAL_URL: http://api-1:4000
-    depends_on:
-      - api-1
-    restart: unless-stopped
-
-  admin:
-    build:
-      context: ..
-      dockerfile: infra/docker/next.Dockerfile
-      args:
-        APP_NAME: admin
-    environment:
-      NEXT_PUBLIC_API_BASE: /api/v1/admin
-      API_INTERNAL_URL: http://api-1:4000
-    depends_on:
-      - api-1
-    restart: unless-stopped
-
-  nginx:
-    image: nginx:1.27-alpine
-    restart: unless-stopped
+      dockerfile: infra/docker/client.Dockerfile
     ports:
-      - "8080:80"
-    volumes:
-      - ./nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
+      - "127.0.0.1:8080:80"
     depends_on:
-      - api-1
-      - api-2
-      - web
-      - admin
+      - server
+    restart: unless-stopped
 
 volumes:
   pgdata:
-  redisdata:
-  miniodata:

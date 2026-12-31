@@ -1,10 +1,10 @@
 ---
 trigger: glob
-globs: "apps/web/**/*.{ts,tsx,js,jsx,css,mdx,json}"
+globs: "frontend/**/*.{ts,tsx,js,jsx,css,mdx,json}"
 description: "Frontend rules for Next.js, React, Tailwind CSS, and shadcn/ui components."
 ---
 
-# Frontend Rules (`apps/web/`)
+# Frontend Rules (`frontend/`)
 
 - Prefer React Server Components by default; add `"use client"` only when state, effects, browser APIs, or event handlers are required.
 - Reuse existing components, hooks, and shadcn/ui primitives before creating new ones; check the shadcn MCP registry before hand-rolling standard UI controls.

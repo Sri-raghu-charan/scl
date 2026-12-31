@@ -1,0 +1,16 @@
+{
+  "name": "@scl/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:security": "vitest run security",
+    "lint": "eslint e2e security"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "vitest": "5.1.2"
+  }
+}

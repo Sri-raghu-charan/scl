@@ -1,10 +1,10 @@
 ---
 trigger: glob
-globs: "apps/api/**/*.{ts,js,json}"
+globs: "backend/**/*.{ts,js,json}"
 description: "Backend rules for NestJS API modules, validation, auth, and multi-tenant safety."
 ---
 
-# Backend Rules (`apps/api/`)
+# Backend Rules (`backend/`)
 
 - Keep controllers thin: validate input with DTOs/schemas, delegate business logic to services, and keep database queries in repositories/data-access layers.
 - Enforce authentication and authorization explicitly on every route (fail closed; never rely on client-provided `school_id` without verifying membership/tenant scope).

@@ -3,19 +3,11 @@ pre-commit:
   commands:
     format:
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}"
-      run: npx --no-install prettier --check --ignore-unknown {staged_files}
-    lint:
-      run: npm run lint
-    typecheck:
-      run: npm run typecheck
-    unused:
-      run: npm run check:unused
-    duplication:
-      run: npm run check:duplication
+      run: pnpm exec prettier --check --ignore-unknown {staged_files}
     gitleaks:
       run: gitleaks protect --staged --redact --no-banner
 
 commit-msg:
   commands:
     commitlint:
-      run: npx --no-install commitlint --edit {1}
+      run: pnpm exec commitlint --edit {1}

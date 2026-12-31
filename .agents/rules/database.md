@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: "packages/db/**/*.{sql,ts,js,json}, **/migrations/**/*.{sql,ts,js}"
+globs: "database/**/*.{sql,ts,js,json}, **/migrations/**/*.{sql,ts,js}"
 description: "Database rules for PostgreSQL schema design, multi-tenant RLS, indexes, and migrations."
 ---
 

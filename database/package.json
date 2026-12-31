@@ -1,0 +1,29 @@
+{
+  "name": "@scl/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src schema seeds",
+    "migrate": "tsx src/migrate.ts",
+    "verify:rls": "tsx src/verify-rls.ts",
+    "seed:dev": "tsx seeds/dev-seed.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@scl/shared": "workspace:*",
+    "argon2": "0.45.3",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.18",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [".agents/**", "scripts/run-if-code.mjs"],
+  "ignoreDependencies": [
+    "@commitlint/cli",
+    "@commitlint/config-conventional",
+    "jscpd",
+    "knip",
+    "lefthook",
+    "prettier"
+  ]
+}

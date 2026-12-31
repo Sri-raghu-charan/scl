@@ -1,0 +1,10 @@
+title = "scl gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore external skill docs containing illustrative security examples"
+paths = [
+  '''^\.agents/skills/''',
+]

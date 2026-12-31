@@ -1,0 +1,24 @@
+{
+  "name": "scl",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Production web application workspace (Next.js, NestJS, PostgreSQL) - tooling configuration",
+  "scripts": {
+    "prepare": "lefthook install",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}\" --ignore-path .gitignore --ignore-path .prettierignore",
+    "format:write": "prettier --write \"**/*.{js,jsx,ts,tsx,mjs,cjs,json,css,yml,yaml}\" --ignore-path .gitignore --ignore-path .prettierignore",
+    "lint": "node scripts/run-if-code.mjs lint",
+    "typecheck": "node scripts/run-if-code.mjs typecheck",
+    "check:unused": "node scripts/run-if-code.mjs knip",
+    "check:duplication": "node scripts/run-if-code.mjs jscpd",
+    "check:all": "npm run format:check && npm run lint && npm run typecheck && npm run check:unused && npm run check:duplication"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "jscpd": "5.5.0",
+    "knip": "6.59.0",
+    "lefthook": "2.3.3",
+    "prettier": "3.10.3"
+  }
+}
